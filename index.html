@@ -1,16 +1,24 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
    <head>
       <meta charset="UTF-8" />
-      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta name="robots" content="noindex" />
+      <meta name="color-scheme" content="dark light" />
+      <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
+      <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
       <meta
          name="description"
          content="Explore the web projects and experiments by Speedle.dev."
       />
       <title>Speedle.dev — Web Projects</title>
       <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+         rel="stylesheet"
+         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      />
       <link rel="stylesheet" href="./styles.css" />
       <script src="./dist/app.js" type="module"></script>
       <script
@@ -21,99 +29,135 @@
    </head>
    <body>
       <div class="page-shell">
-         <header class="hero">
+         <header class="topbar">
             <a class="brand" href="/" aria-label="Speedle.dev home">
-               <span class="brand-mark">S</span>
-               <span>Speedle.dev</span>
+               <span class="brand-mark" aria-hidden="true">S</span>
+               <span>speedle<span class="brand-dim">.dev</span></span>
             </a>
-
-            <div class="hero-content">
-               <p class="eyebrow"><span></span> Digital workshop</p>
-               <h1>Useful ideas,<br /><em>built for the web.</em></h1>
-               <p class="intro">
-                  A collection of small tools and experiences made with curiosity,
-                  clean code, and an eye for detail.
-               </p>
-            </div>
+            <p class="status"><span class="status-dot" aria-hidden="true"></span>7 projects live</p>
          </header>
 
+         <section class="hero" aria-labelledby="hero-title">
+            <p class="prompt"><span aria-hidden="true">~/</span>projects</p>
+            <h1 id="hero-title">Small tools,<br /><span class="hero-accent">built with care.</span></h1>
+            <p class="intro">
+               Things I build for myself and the people around me, from learning
+               and tabletop gaming to travel, cooking and everyday chores.
+            </p>
+         </section>
+
          <main>
-            <div class="section-heading">
-               <p>Selected projects</p>
-               <span>01—05</span>
-            </div>
+            <h2 class="section-label">Projects</h2>
 
-            <section class="project-grid" aria-label="Projects">
-               <a class="project-card card-currency" target="_blank" rel="noopener noreferrer"
-                  href="https://currency.speedle.dev">
-                  <div class="card-top">
-                     <span class="project-number">01</span>
-                     <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  </div>
-                  <div class="card-icon"><i class="fa-solid fa-magnifying-glass-dollar" aria-hidden="true"></i></div>
-                  <div>
-                     <p class="project-type">Web tool</p>
-                     <h2>Currency Converter</h2>
-                  </div>
-               </a>
+            <ul class="project-grid" role="list">
+               <li class="featured" style="--accent: var(--violet)">
+                  <a class="project-card" href="https://srs.jr0.de/" target="_blank" rel="noopener noreferrer">
+                     <div class="card-head">
+                        <span class="card-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+                        <span class="badges"><span class="badge badge-vpn"><i class="fa-solid fa-lock" aria-hidden="true"></i>VPN required</span><span class="badge">New</span></span>
+                     </div>
+                     <div class="card-body">
+                        <p class="project-type">Learning system</p>
+                        <h3>SRS</h3>
+                        <p class="project-desc">
+                           Spaced-repetition learning: review each card right before you would forget it.
+                        </p>
+                     </div>
+                     <p class="card-url">srs.jr0.de <i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></p>
+                  </a>
+               </li>
 
-               <a class="project-card card-cocktail" target="_blank" rel="noopener noreferrer"
-                  href="https://cocktail.speedle.dev/">
-                  <div class="card-top">
-                     <span class="project-number">02</span>
-                     <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  </div>
-                  <div class="card-icon"><i class="fa-solid fa-martini-glass-citrus" aria-hidden="true"></i></div>
-                  <div>
-                     <p class="project-type">Recipe finder</p>
-                     <h2>Cocktail Recipes</h2>
-                  </div>
-               </a>
+               <li class="featured" style="--accent: var(--amber)">
+                  <a class="project-card" href="https://dsa.jr0.de/" target="_blank" rel="noopener noreferrer">
+                     <div class="card-head">
+                        <span class="card-icon"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></span>
+                        <span class="badges"><span class="badge badge-vpn"><i class="fa-solid fa-lock" aria-hidden="true"></i>VPN required</span><span class="badge">New</span></span>
+                     </div>
+                     <div class="card-body">
+                        <p class="project-type">Pen &amp; paper</p>
+                        <h3>DSA5 Tool</h3>
+                        <p class="project-desc">
+                           A companion for Das Schwarze Auge 5 sessions at the gaming table.
+                        </p>
+                     </div>
+                     <p class="card-url">dsa.jr0.de <i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></p>
+                  </a>
+               </li>
 
-               <a class="project-card card-hearth" target="_blank" rel="noopener noreferrer"
-                  href="https://hearth.speedle.dev/">
-                  <div class="card-top">
-                     <span class="project-number">03</span>
-                     <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  </div>
-                  <div class="card-icon"><i class="fa-solid fa-fire" aria-hidden="true"></i></div>
-                  <div>
-                     <p class="project-type">Lifestyle</p>
-                     <h2>Hearth</h2>
-                  </div>
-               </a>
+               <li style="--accent: var(--sky)">
+                  <a class="project-card" href="https://currency.speedle.dev/" target="_blank" rel="noopener noreferrer">
+                     <div class="card-head">
+                        <span class="card-icon"><i class="fa-solid fa-magnifying-glass-dollar" aria-hidden="true"></i></span>
+                        <span class="badges"><span class="badge badge-vpn"><i class="fa-solid fa-lock" aria-hidden="true"></i>VPN required</span></span>
+                     </div>
+                     <div class="card-body">
+                        <p class="project-type">Web tool</p>
+                        <h3>Currency Converter</h3>
+                     </div>
+                     <p class="card-url">currency.speedle.dev <i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></p>
+                  </a>
+               </li>
 
-               <a class="project-card card-task" target="_blank" rel="noopener noreferrer"
-                  href="https://taskmanager.speedle.dev/">
-                  <div class="card-top">
-                     <span class="project-number">04</span>
-                     <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  </div>
-                  <div class="card-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
-                  <div>
-                     <p class="project-type">Productivity</p>
-                     <h2>Task Manager</h2>
-                  </div>
-               </a>
+               <li style="--accent: var(--pink)">
+                  <a class="project-card" href="https://cocktail.speedle.dev/" target="_blank" rel="noopener noreferrer">
+                     <div class="card-head">
+                        <span class="card-icon"><i class="fa-solid fa-martini-glass-citrus" aria-hidden="true"></i></span>
+                        <span class="badges"><span class="badge badge-vpn"><i class="fa-solid fa-lock" aria-hidden="true"></i>VPN required</span></span>
+                     </div>
+                     <div class="card-body">
+                        <p class="project-type">Recipe finder</p>
+                        <h3>Cocktail Recipes</h3>
+                     </div>
+                     <p class="card-url">cocktail.speedle.dev <i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></p>
+                  </a>
+               </li>
 
-               <a class="project-card card-travel" target="_blank" rel="noopener noreferrer"
-                  href="https://taveuni.speedle.dev/">
-                  <div class="card-top">
-                     <span class="project-number">05</span>
-                     <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  </div>
-                  <div class="card-icon"><i class="fa-solid fa-plane" aria-hidden="true"></i></div>
-                  <div>
-                     <p class="project-type">Travel journal</p>
-                     <h2>Taveuni</h2>
-                  </div>
-               </a>
-            </section>
+               <li style="--accent: var(--orange)">
+                  <a class="project-card" href="https://hearth.speedle.dev/" target="_blank" rel="noopener noreferrer">
+                     <div class="card-head">
+                        <span class="card-icon"><i class="fa-solid fa-fire" aria-hidden="true"></i></span>
+                     </div>
+                     <div class="card-body">
+                        <p class="project-type">Lifestyle</p>
+                        <h3>Hearth</h3>
+                     </div>
+                     <p class="card-url">hearth.speedle.dev <i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></p>
+                  </a>
+               </li>
+
+               <li class="wide" style="--accent: var(--green)">
+                  <a class="project-card" href="https://taskmanager.speedle.dev/" target="_blank" rel="noopener noreferrer">
+                     <div class="card-head">
+                        <span class="card-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+                        <span class="badges"><span class="badge badge-vpn"><i class="fa-solid fa-lock" aria-hidden="true"></i>VPN required</span></span>
+                     </div>
+                     <div class="card-body">
+                        <p class="project-type">Productivity</p>
+                        <h3>Task Manager</h3>
+                     </div>
+                     <p class="card-url">taskmanager.speedle.dev <i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></p>
+                  </a>
+               </li>
+
+               <li class="wide" style="--accent: var(--teal)">
+                  <a class="project-card" href="https://taveuni.speedle.dev/" target="_blank" rel="noopener noreferrer">
+                     <div class="card-head">
+                        <span class="card-icon"><i class="fa-solid fa-plane" aria-hidden="true"></i></span>
+                        <span class="badges"><span class="badge badge-vpn"><i class="fa-solid fa-lock" aria-hidden="true"></i>VPN required</span></span>
+                     </div>
+                     <div class="card-body">
+                        <p class="project-type">Travel journal</p>
+                        <h3>Taveuni</h3>
+                     </div>
+                     <p class="card-url">taveuni.speedle.dev <i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></p>
+                  </a>
+               </li>
+            </ul>
          </main>
 
          <footer>
             <p>Independent web projects</p>
-            <p>Speedle.dev</p>
+            <p class="footer-mono">speedle.dev</p>
          </footer>
       </div>
    </body>
