@@ -123,14 +123,7 @@ a {
 .brand-mark {
    width: 34px;
    height: 34px;
-   display: grid;
-   place-items: center;
-   border-radius: 10px;
-   background: var(--fg);
-   color: var(--bg);
-   font-family: var(--font-sans);
-   font-weight: 700;
-   font-size: 1.05rem;
+   display: block;
 }
 
 .brand-dim {
