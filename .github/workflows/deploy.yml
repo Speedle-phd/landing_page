@@ -5,34 +5,36 @@ on:
       branches:
          - main
 
+permissions:
+   contents: read
+
+concurrency:
+   group: deploy
+
 jobs:
    build-and-deploy:
       runs-on: ubuntu-latest
       steps:
          - name: Checkout code
-           uses: actions/checkout@v3
+           uses: actions/checkout@v4
 
-         - name: Deploy via rsync over SSH
-           uses: burnett01/rsync-deployments@v8
-           with:
-               switches: -avzr --delete --exclude=".git" --exclude=".well-known"
-               path: ./
-               remote_path: /var/www/html/
-               remote_host: ${{ secrets.SSH_HOST }}
-               remote_port: ${{ secrets.SSH_PORT }}
-               remote_user: ${{ secrets.SSH_USERNAME }}
-               remote_key: ${{ secrets.SSH_PRIVATE_KEY }}
-               remote_key_pass: ${{ secrets.SSH_PASSPHRASE }}
+         - name: Build with tsc
+           run: npx --yes --package typescript@6.0.3 tsc -p tsconfig.json
 
-         - name: Build application with tsc
-           uses: appleboy/ssh-action@v1.0.3
-           with:
-               host: ${{ secrets.SSH_HOST }}
-               port: ${{ secrets.SSH_PORT }}
-               username: ${{ secrets.SSH_USERNAME }}
-               key: ${{ secrets.SSH_PRIVATE_KEY }}
-               passphrase: ${{ secrets.SSH_PASSPHRASE }}
-               script: |
-                  cd /var/www/html/
-                  tsc -p tsconfig.json
+         - name: Collect the files the site needs
+           run: |
+              mkdir -p _site/dist
+              cp index.html styles.css favicon.svg _site/
+              cp dist/*.js _site/dist/
+              chmod -R u=rwX,go=rX _site
 
+         - name: Upload to the server
+           env:
+              DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+           run: |
+              install -d -m 700 ~/.ssh
+              (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key)
+              echo 'www.speedle.dev ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFFqWKTeWS4Q4327YFGt2ZCU6GW/zvGAq2fg2CimKUX7' > ~/.ssh/deploy_known_hosts
+              rsync -rlptvz --delete --exclude=".well-known" \
+                 -e "ssh -i $HOME/.ssh/deploy_key -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/deploy_known_hosts" \
+                 _site/ nginx@www.speedle.dev:/
