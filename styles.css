@@ -21,6 +21,7 @@
    --orange: #fb923c;
    --green: #4ade80;
    --teal: #2dd4bf;
+   --lime: #a3e635;
    --on-accent: #0b0d12;
 
    --font-sans: 'Space Grotesk', system-ui, sans-serif;
@@ -214,8 +215,7 @@ h1 {
    display: flex;
 }
 
-.project-grid > li.featured,
-.project-grid > li.wide {
+.project-grid > li.featured {
    grid-column: span 3;
 }
 
@@ -433,14 +433,8 @@ footer p {
    }
 
    .project-grid > li,
-   .project-grid > li.featured,
-   .project-grid > li.wide {
+   .project-grid > li.featured {
       grid-column: span 1;
-   }
-
-   /* 7 cards in 2 columns: let the last one fill the row */
-   .project-grid > li:last-child {
-      grid-column: span 2;
    }
 }
 
@@ -455,10 +449,6 @@ footer p {
 
    .project-grid {
       grid-template-columns: 1fr;
-   }
-
-   .project-grid > li:last-child {
-      grid-column: span 1;
    }
 
    .project-card,
